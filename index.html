@@ -23,7 +23,10 @@
   @keyframes rise { from { opacity: 0; transform: translateY(0.6rem); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { main { animation: none; } nav a { transition: none; } }
   h1 { margin: 0; font-size: clamp(2.6rem, 10vw, 3.8rem); font-weight: 700; letter-spacing: 0.01em; line-height: 1.05; white-space: nowrap; }
-  p.roles { margin: 0.7rem 0 0; font-size: 1.2rem; font-style: italic; color: var(--soft); }
+  body { overflow-x: hidden; }
+  p.roles { white-space: nowrap; width: max-content; position: relative; left: 50%; transform: translateX(-50%);
+    margin: 0.7rem 0 0; font-size: 1.2rem; font-style: italic; color: var(--soft); }
+  p.roles #mid { color: var(--ink); }
   p.roles b { font-weight: 400; font-style: normal; color: var(--accent); padding: 0 0.4em; }
   svg.flourish { display: block; width: 11rem; height: auto; margin: 1.3rem auto; color: var(--accent); }
   svg.flip { transform: scaleY(-1); }
@@ -44,7 +47,7 @@
 <body>
 <main>
   <h1>Dante Freund</h1>
-  <p class="roles">violinist<b>·</b>composer<b>·</b>teacher</p>
+  <p class="roles">cook<b>·</b>tinkerer<b>·</b>student<b>·</b>improviser<b>·</b>curator<b>·</b>concertmaster<b>·</b>recitalist<b>·</b>baroque violinist<b>·</b>collaborator<b>·</b>educator<b>·</b>chamber musician<b>·</b>fiddler<b>·</b>artist<b>·</b>composer<b>·</b><span id="mid">violinist</span><b>·</b>teacher<b>·</b>new-music advocate<b>·</b>quartet member<b>·</b>researcher<b>·</b>coach<b>·</b>commissioner<b>·</b>microtonalist<b>·</b>soloist<b>·</b>violist<b>·</b>period-instrument player<b>·</b>writer<b>·</b>arts administrator<b>·</b>mentor<b>·</b>presenter<b>·</b>maker<b>·</b>coder</p>
   <svg class="flourish" viewBox="0 0 160 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
     <path d="M4 10 H40 C52 10 54 3 62 3 C68 3 69 9 64 10 C60 10.6 59 6.5 62 6.5"/>
     <path d="M156 10 H120 C108 10 106 3 98 3 C92 3 91 9 96 10 C100 10.6 101 6.5 98 6.5"/>
@@ -62,5 +65,8 @@
   <p class="where">Urbana, Illinois</p>
   <p class="contact"><a href="mailto:dante.c.freund@gmail.com">dante.c.freund@gmail.com</a></p>
 </main>
+<script>
+(function(){var r=document.querySelector('p.roles'),m=document.getElementById('mid');function c(){r.style.transform='none';var a=r.getBoundingClientRect(),b=m.getBoundingClientRect();r.style.transform='translateX('+(-(b.left+b.width/2-a.left))+'px)';}c();addEventListener('resize',c);if(document.fonts)document.fonts.ready.then(c);})();
+</script>
 </body>
 </html>
