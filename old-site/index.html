@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+ 
+	<head>
+		<style>
+			* {
+			   margin: 0;
+			   padding: 0;
+			}
+			.imgbox {
+			   display: grid;
+			   height: 100%;
+			}
+			.center-fit {
+			   max-width: 100%;
+			   max-height: 100vh;
+			   margin: auto;
+			}
+		</style>
+
+		<script language="javascript">
+
+			var theImages = new Array()
+
+			theImages[0] = '0.png'
+			theImages[1] = '1.png'
+			theImages[2] = '2.png'
+			theImages[3] = '3.png'
+			theImages[4] = '4.png'
+			theImages[5] = '5.png'
+			theImages[6] = '6.png'
+			theImages[7] = '7.png'
+			theImages[8] = '8.png'
+			theImages[9] = '9.png'
+			theImages[10] = '10.png'
+			theImages[11] = '11.png'
+			theImages[12] = '12.png'
+			theImages[13] = '13.png'
+			theImages[14] = '14.png'
+			theImages[15] = '15.png'
+			theImages[16] = '16.png'
+			
+			
+			var j = 0
+			var p = theImages.length;
+			var preBuffer = new Array()
+			for (i = 0; i < p; i++){
+			   preBuffer[i] = new Image()
+			   preBuffer[i].src = theImages[i]
+			}
+			var whichImage = Math.round(Math.random()*(p-1));
+			   function showImage(){
+			   document.write('<img class="center-fit" src="'+theImages[whichImage]+'">');
+			}
+
+		</script>	
+	</head>
+
+	<body>
+		<div class="imgbox">
+		   <script language="javascript">
+			showImage();
+		   </script>
+		</div>
+	</body>
+
+</html>
+

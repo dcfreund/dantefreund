@@ -1,69 +1,43 @@
-
 <!DOCTYPE html>
-<html>
- 
-	<head>
-		<style>
-			* {
-			   margin: 0;
-			   padding: 0;
-			}
-			.imgbox {
-			   display: grid;
-			   height: 100%;
-			}
-			.center-fit {
-			   max-width: 100%;
-			   max-height: 100vh;
-			   margin: auto;
-			}
-		</style>
-
-		<script language="javascript">
-
-			var theImages = new Array()
-
-			theImages[0] = '0.png'
-			theImages[1] = '1.png'
-			theImages[2] = '2.png'
-			theImages[3] = '3.png'
-			theImages[4] = '4.png'
-			theImages[5] = '5.png'
-			theImages[6] = '6.png'
-			theImages[7] = '7.png'
-			theImages[8] = '8.png'
-			theImages[9] = '9.png'
-			theImages[10] = '10.png'
-			theImages[11] = '11.png'
-			theImages[12] = '12.png'
-			theImages[13] = '13.png'
-			theImages[14] = '14.png'
-			theImages[15] = '15.png'
-			theImages[16] = '16.png'
-			
-			
-			var j = 0
-			var p = theImages.length;
-			var preBuffer = new Array()
-			for (i = 0; i < p; i++){
-			   preBuffer[i] = new Image()
-			   preBuffer[i].src = theImages[i]
-			}
-			var whichImage = Math.round(Math.random()*(p-1));
-			   function showImage(){
-			   document.write('<img class="center-fit" src="'+theImages[whichImage]+'">');
-			}
-
-		</script>	
-	</head>
-
-	<body>
-		<div class="imgbox">
-		   <script language="javascript">
-			showImage();
-		   </script>
-		</div>
-	</body>
-
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dante Freund, Violinist</title>
+<meta name="description" content="Dante Freund, violinist. Résumé and curriculum vitae.">
+<style>
+  :root { color-scheme: light dark; --ink: #111; --paper: #fdfdfb; --rule: #111; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #ececec; --paper: #121212; --rule: #ececec; } }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid; place-items: center; padding: 2rem;
+    background: var(--paper); color: var(--ink);
+    font-family: "Times New Roman", Times, "Liberation Serif", serif;
+  }
+  main { width: 100%; max-width: 26rem; text-align: center; }
+  h1 { margin: 0; font-size: clamp(2.4rem, 9vw, 3.4rem); font-weight: 700; letter-spacing: 0.01em; }
+  p.role { margin: 0.35rem 0 1.5rem; font-size: 1.15rem; }
+  nav { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  nav a {
+    display: block; padding: 0.95rem 0; color: inherit; text-decoration: none;
+    font-size: 0.95rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  nav a + a { border-top: 1px solid color-mix(in srgb, var(--rule) 25%, transparent); }
+  nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-offset: 0.3em; }
+  p.contact { margin: 1.5rem 0 0; font-size: 1rem; }
+  p.contact a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dante Freund</h1>
+  <p class="role">Violinist</p>
+  <nav aria-label="Documents">
+    <a href="Dante_Freund_Resume.pdf">Résumé</a>
+    <a href="Dante_Freund_CV.pdf">Curriculum Vitae</a>
+  </nav>
+  <p class="contact"><a href="mailto:dante.c.freund@gmail.com">dante.c.freund@gmail.com</a></p>
+</main>
+</body>
 </html>
-
