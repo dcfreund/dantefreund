@@ -40,17 +40,15 @@
     margin: 0; font-size: 1.1rem; font-style: italic; color: var(--soft); }
   p.roles #mid { color: var(--ink); font-size: 1.14em; }
   p.roles b { font-weight: 400; font-style: normal; color: var(--accent); padding: 0 0.4em; }
-  svg.flourish { display: block; width: 9rem; height: auto; margin: 2rem auto 1.5rem; color: var(--accent); }
-  nav { display: flex; justify-content: center; align-items: center; gap: clamp(0.55rem, 3vw, 0.9rem); }
-  nav i { width: 0.3rem; height: 0.3rem; background: var(--accent); transform: rotate(45deg); flex: none; }
+  svg.flourish { display: block; width: 9rem; height: auto; margin: 1.5rem auto; color: var(--accent); }
+  nav { border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); background: #221a13; }
   nav a {
-    padding: 0.75rem 0.15rem; color: var(--ink); text-decoration: none; white-space: nowrap;
-    font-size: clamp(1.05rem, 5.2vw, 1.25rem); letter-spacing: 0.03em;
-    background: linear-gradient(var(--accent), var(--accent)) no-repeat 50% calc(100% - 0.55rem) / 100% 1px;
-    transition: background-size 0.25s ease, color 0.2s ease;
+    display: block; padding: 1rem 0; color: inherit; text-decoration: none;
+    font-size: 0.98rem; font-weight: 700; letter-spacing: 0.18em; text-indent: 0.18em; text-transform: uppercase;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
-  nav a:hover, nav a:focus-visible { background-size: 100% 2px; color: #fff8ea; outline: none; }
-  nav a:focus-visible { outline: 1px solid var(--accent); outline-offset: 0.2rem; }
+  nav a + a { border-top: 1px solid var(--accent); }
+  nav a:hover, nav a:focus-visible { background: #6f4d2c; color: var(--ink); outline: none; }
   p.where { margin: 2.5rem 0 0; font-size: 0.95rem; color: var(--soft); }
   p.contact { margin: 0.25rem 0 0; font-size: 0.95rem; color: var(--soft); }
   p.contact a { color: inherit; text-decoration: none; }
@@ -68,7 +66,6 @@
   </svg>
   <nav aria-label="Documents">
     <a href="Dante_Freund_Resume.pdf">Résumé</a>
-    <i aria-hidden="true"></i>
     <a href="Dante_Freund_CV.pdf">Curriculum Vitae</a>
   </nav>
   <p class="where">Urbana, Illinois</p>
