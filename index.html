@@ -6,33 +6,39 @@
 <title>Dante Freund · Violinist, Composer, Teacher</title>
 <meta name="description" content="Dante Freund: violinist, composer and teacher. Résumé and curriculum vitae.">
 <style>
-  :root { color-scheme: light dark; --ink: #151311; --soft: #5d564e; --paper: #fbf9f4; --accent: #8a5a2b; }
-  @media (prefers-color-scheme: dark) { :root { --ink: #efeae2; --soft: #a9a196; --paper: #131211; --accent: #d2a56f; } }
+  :root { color-scheme: light dark; --ink: #1d1712; --soft: #6b5d4e; --paper: #f5eee1; --accent: #8a5a2b; --wash: #ece1cd; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #f1e7d6; --soft: #b3a48f; --paper: #16110d; --accent: #d2a56f; --wash: #221a13; } }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body {
-    display: grid; place-items: center; padding: 2rem;
+    display: grid; place-items: center; padding: 2.5rem 2rem;
     background: var(--paper); color: var(--ink);
     font-family: "Times New Roman", Times, "Liberation Serif", serif;
   }
-  main { width: 100%; max-width: 30rem; text-align: center; animation: rise 0.9s ease-out both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(0.6rem); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { main { animation: none; } nav a span { transition: none; } }
-  h1 { margin: 0; font-size: clamp(2.6rem, 10vw, 4rem); font-weight: 700; letter-spacing: 0.01em; line-height: 1.05; }
-  p.roles { margin: 0.7rem 0 0; font-size: 1.2rem; font-style: italic; color: var(--soft); }
-  p.roles b { font-weight: 400; color: var(--accent); padding: 0 0.35em; font-style: normal; }
-  svg.flourish { display: block; width: 11rem; height: auto; margin: 1.4rem auto; color: var(--accent); }
-  nav { display: grid; gap: 0.2rem; }
-  nav a {
-    display: block; padding: 0.7rem 0; color: inherit; text-decoration: none;
-    font-size: 0.98rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  body::before {
+    content: ""; position: fixed; inset: 0.9rem; pointer-events: none;
+    border: 1px solid var(--accent); outline: 1px solid var(--accent); outline-offset: -0.4rem; opacity: 0.55;
   }
-  nav a span { display: inline-block; margin-left: 0.5em; color: var(--accent); transition: transform 0.2s ease; }
-  nav a:hover span, nav a:focus-visible span { transform: translateX(0.35em); }
-  nav a:hover, nav a:focus-visible { color: var(--accent); outline: none; }
+  main { width: 100%; max-width: 24rem; text-align: center; animation: rise 0.9s ease-out both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(0.6rem); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { main { animation: none; } nav a { transition: none; } }
+  h1 { margin: 0; font-size: clamp(2.6rem, 10vw, 3.8rem); font-weight: 700; letter-spacing: 0.01em; line-height: 1.05; white-space: nowrap; }
+  p.roles { margin: 0.7rem 0 0; font-size: 1.2rem; font-style: italic; color: var(--soft); }
+  p.roles b { font-weight: 400; font-style: normal; color: var(--accent); padding: 0 0.4em; }
+  svg.flourish { display: block; width: 11rem; height: auto; margin: 1.3rem auto; color: var(--accent); }
+  svg.flip { transform: scaleY(-1); }
+  nav { border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); background: var(--wash); }
+  nav a {
+    display: block; padding: 1rem 0; color: inherit; text-decoration: none;
+    font-size: 0.98rem; font-weight: 700; letter-spacing: 0.18em; text-indent: 0.18em; text-transform: uppercase;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  nav a + a { border-top: 1px solid var(--accent); }
+  nav a:hover, nav a:focus-visible { background: var(--accent); color: var(--paper); outline: none; }
   p.where { margin: 0; font-size: 1rem; color: var(--soft); }
   p.contact { margin: 0.45rem 0 0; font-size: 1rem; }
   p.contact a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.25em; }
+  p.contact a:hover { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -41,15 +47,15 @@
   <p class="roles">violinist<b>·</b>composer<b>·</b>teacher</p>
   <svg class="flourish" viewBox="0 0 160 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
     <path d="M4 10 H40 C52 10 54 3 62 3 C68 3 69 9 64 10 C60 10.6 59 6.5 62 6.5"/>
-    <path d="M156 10 H120 C108 10 106 17 98 17 C92 17 91 11 96 10 C100 9.4 101 13.5 98 13.5"/>
+    <path d="M156 10 H120 C108 10 106 3 98 3 C92 3 91 9 96 10 C100 10.6 101 6.5 98 6.5"/>
     <path d="M80 5 L85 10 L80 15 L75 10 Z" fill="currentColor" stroke="none"/>
   </svg>
   <nav aria-label="Documents">
-    <a href="Dante_Freund_Resume.pdf">Résumé<span aria-hidden="true">→</span></a>
-    <a href="Dante_Freund_CV.pdf">Curriculum Vitae<span aria-hidden="true">→</span></a>
+    <a href="Dante_Freund_Resume.pdf">Résumé</a>
+    <a href="Dante_Freund_CV.pdf">Curriculum Vitae</a>
   </nav>
-  <svg class="flourish" viewBox="0 0 160 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
-    <path d="M4 10 H40 C52 10 54 17 62 17 C68 17 69 11 64 10 C60 9.4 59 13.5 62 13.5"/>
+  <svg class="flourish flip" viewBox="0 0 160 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+    <path d="M4 10 H40 C52 10 54 3 62 3 C68 3 69 9 64 10 C60 10.6 59 6.5 62 6.5"/>
     <path d="M156 10 H120 C108 10 106 3 98 3 C92 3 91 9 96 10 C100 10.6 101 6.5 98 6.5"/>
     <path d="M80 5 L85 10 L80 15 L75 10 Z" fill="currentColor" stroke="none"/>
   </svg>
