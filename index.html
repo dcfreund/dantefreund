@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dante Freund, Violinist</title>
-<meta name="description" content="Dante Freund, violinist. Résumé and curriculum vitae.">
+<title>Dante Freund · Violinist, Composer, Teacher</title>
+<meta name="description" content="Dante Freund: violinist, composer and teacher. Résumé and curriculum vitae.">
 <style>
-  :root { color-scheme: light dark; --ink: #111; --paper: #fdfdfb; --rule: #111; }
-  @media (prefers-color-scheme: dark) { :root { --ink: #ececec; --paper: #121212; --rule: #ececec; } }
+  :root { color-scheme: light dark; --ink: #151311; --soft: #5d564e; --paper: #fbf9f4; --accent: #8a5a2b; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #efeae2; --soft: #a9a196; --paper: #131211; --accent: #d2a56f; } }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body {
@@ -15,28 +15,45 @@
     background: var(--paper); color: var(--ink);
     font-family: "Times New Roman", Times, "Liberation Serif", serif;
   }
-  main { width: 100%; max-width: 26rem; text-align: center; }
-  h1 { margin: 0; font-size: clamp(2.4rem, 9vw, 3.4rem); font-weight: 700; letter-spacing: 0.01em; }
-  p.role { margin: 0.35rem 0 1.5rem; font-size: 1.15rem; }
-  nav { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  main { width: 100%; max-width: 30rem; text-align: center; animation: rise 0.9s ease-out both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(0.6rem); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { main { animation: none; } nav a span { transition: none; } }
+  h1 { margin: 0; font-size: clamp(2.6rem, 10vw, 4rem); font-weight: 700; letter-spacing: 0.01em; line-height: 1.05; }
+  p.roles { margin: 0.7rem 0 0; font-size: 1.2rem; font-style: italic; color: var(--soft); }
+  p.roles b { font-weight: 400; color: var(--accent); padding: 0 0.35em; font-style: normal; }
+  svg.flourish { display: block; width: 11rem; height: auto; margin: 1.4rem auto; color: var(--accent); }
+  nav { display: grid; gap: 0.2rem; }
   nav a {
-    display: block; padding: 0.95rem 0; color: inherit; text-decoration: none;
-    font-size: 0.95rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    display: block; padding: 0.7rem 0; color: inherit; text-decoration: none;
+    font-size: 0.98rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
   }
-  nav a + a { border-top: 1px solid color-mix(in srgb, var(--rule) 25%, transparent); }
-  nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-offset: 0.3em; }
-  p.contact { margin: 1.5rem 0 0; font-size: 1rem; }
-  p.contact a { color: inherit; }
+  nav a span { display: inline-block; margin-left: 0.5em; color: var(--accent); transition: transform 0.2s ease; }
+  nav a:hover span, nav a:focus-visible span { transform: translateX(0.35em); }
+  nav a:hover, nav a:focus-visible { color: var(--accent); outline: none; }
+  p.where { margin: 0; font-size: 1rem; color: var(--soft); }
+  p.contact { margin: 0.45rem 0 0; font-size: 1rem; }
+  p.contact a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.25em; }
 </style>
 </head>
 <body>
 <main>
   <h1>Dante Freund</h1>
-  <p class="role">Violinist</p>
+  <p class="roles">violinist<b>·</b>composer<b>·</b>teacher</p>
+  <svg class="flourish" viewBox="0 0 160 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+    <path d="M4 10 H40 C52 10 54 3 62 3 C68 3 69 9 64 10 C60 10.6 59 6.5 62 6.5"/>
+    <path d="M156 10 H120 C108 10 106 17 98 17 C92 17 91 11 96 10 C100 9.4 101 13.5 98 13.5"/>
+    <path d="M80 5 L85 10 L80 15 L75 10 Z" fill="currentColor" stroke="none"/>
+  </svg>
   <nav aria-label="Documents">
-    <a href="Dante_Freund_Resume.pdf">Résumé</a>
-    <a href="Dante_Freund_CV.pdf">Curriculum Vitae</a>
+    <a href="Dante_Freund_Resume.pdf">Résumé<span aria-hidden="true">→</span></a>
+    <a href="Dante_Freund_CV.pdf">Curriculum Vitae<span aria-hidden="true">→</span></a>
   </nav>
+  <svg class="flourish" viewBox="0 0 160 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+    <path d="M4 10 H40 C52 10 54 17 62 17 C68 17 69 11 64 10 C60 9.4 59 13.5 62 13.5"/>
+    <path d="M156 10 H120 C108 10 106 3 98 3 C92 3 91 9 96 10 C100 10.6 101 6.5 98 6.5"/>
+    <path d="M80 5 L85 10 L80 15 L75 10 Z" fill="currentColor" stroke="none"/>
+  </svg>
+  <p class="where">Urbana, Illinois</p>
   <p class="contact"><a href="mailto:dante.c.freund@gmail.com">dante.c.freund@gmail.com</a></p>
 </main>
 </body>
