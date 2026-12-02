@@ -13,7 +13,9 @@
   :root { color-scheme: dark; --ink: #f1e7d6; --soft: #a99a86; --paper: #16110d; --accent: #c49a68; --rule: #6b5438; }
   * { box-sizing: border-box; }
   html { background: var(--paper); }
-  html, body { height: 100%; margin: 0; }
+  html { height: 100%; }
+  /* min-height, so a short window scrolls from the top instead of cutting the top off */
+  body { position: relative; min-height: 100%; margin: 0; }
   body {
     display: grid; grid-template-columns: minmax(0, 1fr); place-items: center;
     /* extra space below lifts the block to the optical centre, a little above the true middle */
@@ -21,8 +23,10 @@
     background: var(--paper); color: var(--ink);
     font-family: "Times New Roman", Times, "Liberation Serif", serif;
   }
+  /* The frame belongs to the page, not the window, so on a short window it grows
+     with the content instead of cutting across it. */
   body::before {
-    content: ""; position: fixed; inset: 0.9rem; pointer-events: none;
+    content: ""; position: absolute; inset: 0.9rem; pointer-events: none;
     border: 1px solid var(--rule); outline: 1px solid var(--rule); outline-offset: -0.4rem; opacity: 0.7;
   }
   main { width: 100%; max-width: 24rem; min-width: 0; text-align: center; animation: rise 0.9s ease-out both; }
@@ -40,7 +44,17 @@
     margin: 0; font-size: 1.1rem; font-style: italic; color: var(--soft); }
   p.roles #mid { color: var(--ink); font-size: 1.14em; }
   p.roles b { font-weight: 400; font-style: normal; color: var(--accent); padding: 0 0.4em; }
-  svg.flourish { display: block; width: 9rem; height: auto; margin: 1.5rem auto; color: var(--accent); }
+  /* Trim above and below the name. The rules are drawn far past both edges and this
+     full-width box fades them out, the same way the roles line fades, so on a narrow
+     window the ends disappear and the centre ornament stays where it is. */
+  .trim { position: relative; left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden;
+    margin: 0 0 1.15rem; color: var(--accent);
+    -webkit-mask-image: linear-gradient(to right, transparent 3%, #000 30%, #000 70%, transparent 97%);
+            mask-image: linear-gradient(to right, transparent 3%, #000 30%, #000 70%, transparent 97%); }
+  .trim svg { display: block; width: 9.5rem; height: auto; margin: 0 auto; overflow: visible; }
+  .trim .inner { stroke: var(--rule); stroke-width: 1.05; }
+  .trim.flip { margin: 1.15rem 0 1.75rem; }
+  .trim.flip svg { transform: scaleY(-1); }
   /* Two separate boxes. The inner rule repeats the double line of the page frame. */
   nav { display: grid; gap: 0.75rem; }
   nav a {
@@ -50,27 +64,43 @@
     transition: background-color 0.2s ease, outline-color 0.2s ease;
   }
   nav a:hover, nav a:focus-visible { background: #33261a; outline-color: var(--accent); }
-  p.where { margin: 2.5rem 0 0; font-size: 0.95rem; color: var(--soft); }
-  p.contact { margin: 0.25rem 0 0; font-size: 0.95rem; color: var(--soft); }
+  /* Place and address share one line the width of the boxes, joined by a rule. */
+  p.contact { display: flex; align-items: center; gap: 0.7rem; margin: 1.1rem 0 0;
+    font-size: 0.95rem; color: var(--soft); white-space: nowrap; }
+  p.contact i { flex: 1 1 auto; min-width: 0.75rem; height: 1px; background: var(--rule); }
   p.contact a { color: inherit; text-decoration: none; }
   p.contact a:hover, p.contact a:focus-visible { color: var(--ink); }
+  @media (max-width: 21.5rem) {
+    p.contact { flex-direction: column; gap: 0.25rem; }
+    p.contact i { display: none; }
+  }
 </style>
 </head>
 <body>
 <main>
+  <div class="trim" aria-hidden="true">
+    <svg viewBox="0 0 160 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+      <path class="inner" d="M-4000 15 H4160"/>
+      <path d="M-4000 10 H40 C52 10 54 3 62 3 C68 3 69 9 64 10 C60 10.6 59 6.5 62 6.5"/>
+      <path d="M4160 10 H120 C108 10 106 3 98 3 C92 3 91 9 96 10 C100 10.6 101 6.5 98 6.5"/>
+      <path d="M80 5 L85 10 L80 15 L75 10 Z" fill="currentColor" stroke="none"/>
+    </svg>
+  </div>
   <h1>Dante Freund</h1>
   <div class="roles-clip"><p class="roles" aria-label="violinist, composer, teacher, collaborator, fiddler, baroque violinist">teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b><span id="mid">violinist</span><b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer</p></div>
-  <svg class="flourish" viewBox="0 0 160 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
-    <path d="M4 10 H40 C52 10 54 3 62 3 C68 3 69 9 64 10 C60 10.6 59 6.5 62 6.5"/>
-    <path d="M156 10 H120 C108 10 106 3 98 3 C92 3 91 9 96 10 C100 10.6 101 6.5 98 6.5"/>
-    <path d="M80 5 L85 10 L80 15 L75 10 Z" fill="currentColor" stroke="none"/>
-  </svg>
+  <div class="trim flip" aria-hidden="true">
+    <svg viewBox="0 0 160 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+      <path class="inner" d="M-4000 15 H4160"/>
+      <path d="M-4000 10 H40 C52 10 54 3 62 3 C68 3 69 9 64 10 C60 10.6 59 6.5 62 6.5"/>
+      <path d="M4160 10 H120 C108 10 106 3 98 3 C92 3 91 9 96 10 C100 10.6 101 6.5 98 6.5"/>
+      <path d="M80 5 L85 10 L80 15 L75 10 Z" fill="currentColor" stroke="none"/>
+    </svg>
+  </div>
   <nav aria-label="Documents">
     <a href="Dante_Freund_Resume.pdf">Résumé</a>
     <a href="Dante_Freund_CV.pdf">Curriculum Vitae</a>
   </nav>
-  <p class="where">Central Illinois</p>
-  <p class="contact"><a href="mailto:dante.c.freund@gmail.com">dante.c.freund@gmail.com</a></p>
+  <p class="contact"><span>Central Illinois</span><i aria-hidden="true"></i><a href="mailto:dante.c.freund@gmail.com">dante.c.freund@gmail.com</a></p>
 </main>
 <script>
 (function(){var r=document.querySelector('p.roles'),m=document.getElementById('mid');function c(){r.style.transform='none';var a=r.getBoundingClientRect(),b=m.getBoundingClientRect();r.style.transform='translateX('+(-(b.left+b.width/2-a.left))+'px)';}c();addEventListener('resize',c);if(document.fonts)document.fonts.ready.then(c);})();
