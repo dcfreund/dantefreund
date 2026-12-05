@@ -78,31 +78,9 @@
     p.contact { flex-direction: column; gap: 0.25rem; }
     p.contact i { display: none; }
   }
-  /* The portrait. Without the script below it stays hidden and the page is the plain
-     centred card. With it, the script places the photo and the text block:
-     photo centred above the text on phones and tablets, photo at the top right with
-     the text beside it on wide windows, and a continuous slide between the two. */
-  .photo { display: none; }
-  .has-photo body { display: block; padding: 0; }
-  .has-photo body::before { z-index: 1; }
-  .has-photo main { position: absolute; z-index: 2; max-width: none; }
-  .has-photo .trim, .has-photo .roles-clip { width: var(--bleed, 100vw); }
-  .has-photo .photo { display: block; position: absolute; z-index: 0; overflow: hidden; opacity: 0; transition: opacity 0.9s ease; }
-  .has-photo .photo.ready { opacity: 1; }
-  .photo img { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; }
-  .photo i { position: absolute; display: block; pointer-events: none; }
-  .photo .vb { left: 0; top: 0; width: 100%; height: 100%; }
-  .photo .vt { left: 0; top: 0; width: 100%; }
-  .photo .vl { left: 0; top: 0; height: 100%; }
-  .photo .vr { right: 0; top: 0; height: 100%; }
-  @media (prefers-reduced-motion: reduce) { .has-photo .photo { transition: none; } }
 </style>
 </head>
 <body>
-<div class="photo">
-  <img src="portrait-780.jpg" srcset="portrait-780.jpg 780w, portrait-1200.jpg 1200w" sizes="(min-width: 1000px) 600px, (min-width: 520px) 520px, 100vw" width="780" height="960" alt="Dante Freund outdoors at sunset, smiling and holding his violin">
-  <i class="vb"></i><i class="vt"></i><i class="vl"></i><i class="vr"></i>
-</div>
 <main>
   <div class="trim" aria-hidden="true">
     <svg viewBox="0 0 160 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
@@ -130,64 +108,6 @@
 </main>
 <script>
 (function(){var r=document.querySelector('p.roles'),m=document.getElementById('mid');function c(){r.style.transform='none';var a=r.getBoundingClientRect(),b=m.getBoundingClientRect();r.style.transform='translateX('+(-(b.left+b.width/2-a.left))+'px)';}c();addEventListener('resize',c);if(document.fonts)document.fonts.ready.then(c);})();
-</script>
-<script>
-/* Places the portrait and the text block for the current window.
-   Narrow (phones, tablets): photo centred above the text, capped in size.
-   Wide: photo at the top right, capped at 600px, text centred in the room to its left.
-   Between 1000px and 1200px wide the two slide apart, then the photo grows and the text rises. */
-(function(){
-  var doc=document.documentElement, body=document.body, main=document.querySelector('main'),
-      ph=document.querySelector('.photo'); if(!ph||!main) return;
-  var img=ph.querySelector('img'), vb=ph.querySelector('.vb'), vt=ph.querySelector('.vt'),
-      vl=ph.querySelector('.vl'), vr=ph.querySelector('.vr');
-  var A=0.8125;                                   // photo width / height
-  function cl(x,a,b){return Math.max(a,Math.min(b,x));}
-  function lp(a,b,t){return a+(b-a)*t;}
-  function ss(t){t=cl(t,0,1);return t*t*(3-2*t);}
-  function c(a){return 'rgba(26,15,15,'+Math.round(cl(a,0,1)*1000)/1000+')';}
-  function px(n){return Math.round(n)+'px';}
-  function layout(){
-    var w=doc.clientWidth, h=window.innerHeight, rem=parseFloat(getComputedStyle(doc).fontSize)||16;
-    var mw=Math.min(24*rem, w-4*rem); main.style.width=px(mw);
-    var bh=main.offsetHeight;
-    /* stacked: the photo's height is whatever the text leaves free, so everything fits one screen */
-    var pad=cl(0.07*h,34,62);
-    var sH=cl(h-pad-bh+28,190,640);
-    var sW=cl(Math.min(w,520,(sH-96)*2.167),150,w); sH=Math.min(sH,sW/A);
-    var sBt=sH-28, sOy=Math.max(0,(h-(sBt+bh+pad))/2-30);
-    var y0=Math.max(sBt-337,0.4615*sW+8), R=sH-y0;
-    var sV=[[0,.12],[y0*.45,0],[y0,0],[y0+.47*R,.55],[y0+.79*R,.93],[sH,1]];
-    /* wide: laid out inside a stage of at most 1600 x 960, centred in very large windows */
-    var W=Math.min(w,1600), ox=(w-W)/2, SH=Math.min(h,960), dOy=(h-SH)/2;
-    var dW=Math.min(600,A*SH), dH=dW/A;
-    var dCx=ox+Math.max(cl(.06*W,32,64)+mw/2,(W-dW)/2+40), dBt=Math.max(40,(SH-bh)/2-12);
-    var dV=[[0,.12],[.24*dH,0],[.42*dH,.275],[.6*dH,.55],[.84*dH,.93],[dH,1]];
-    /* blend */
-    var t=cl((w-1000)/200,0,1), a=ss(t/.55), b=ss((t-.45)/.55);
-    var pw=lp(sW,dW,b), phh=lp(sH,dH,b), oy=lp(sOy,dOy,b);
-    var x=lp((w-sW)/2, ox+W-pw, a), cx=lp(w/2,dCx,a), bt=lp(sOy+sBt,dOy+dBt,b);
-    ph.style.left=px(x); ph.style.top=px(oy); ph.style.width=px(pw); ph.style.height=px(phh);
-    var stops=[]; for(var i=0;i<6;i++){stops.push(c(lp(sV[i][1],dV[i][1],b))+' '+px(lp(sV[i][0],dV[i][0],b)));}
-    vb.style.background='linear-gradient(to bottom,'+stops.join(',')+')';
-    var kl=cl(x/40,0,1), kr=cl((w-(x+pw))/40,0,1), kt=cl(oy/40,0,1);
-    vl.style.width=px(lp(.3*pw, Math.min(.415*pw,.435*pw-12), b));
-    vl.style.background='linear-gradient(to right,'+c(kl)+' 0%,'+c(.82*kl)+' 28%,'+c(.35*kl)+' 62%,'+c(0)+' 100%)';
-    vr.style.width=px(.3*pw);
-    vr.style.background='linear-gradient(to left,'+c(kr)+' 0%,'+c(.45*kr)+' 45%,'+c(0)+' 100%)';
-    vt.style.height=px(.2*phh);
-    vt.style.background='linear-gradient(to bottom,'+c(kt)+' 0%,'+c(.4*kt)+' 50%,'+c(0)+' 100%)';
-    main.style.left=px(cx-mw/2); main.style.top=px(bt);
-    doc.style.setProperty('--bleed', px(2*lp(w/2, Math.min(cx-ox,360), a)));
-    body.style.minHeight=px(Math.max(h, bt+bh+lp(pad,40,b)));
-  }
-  doc.className+=' has-photo';
-  layout();
-  addEventListener('resize',layout);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layout);
-  function ready(){ph.className='photo ready';}
-  if(img.complete&&img.naturalWidth) ready(); else img.addEventListener('load',ready);
-})();
 </script>
 </body>
 </html>
