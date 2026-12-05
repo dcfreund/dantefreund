@@ -14,7 +14,9 @@
   :root { color-scheme: dark; --ink: #f1e7d6; --soft: #a99a86; --paper: #1a0f0f; --accent: #c49a68; --rule: #6b5438; }
   * { box-sizing: border-box; }
   html { background: var(--paper); }
-  html { height: 100%; }
+  /* iPhone Safari enlarges text in lines much wider than the screen. In the roles line it
+     enlarged every role except the centre one, which made "violinist" look smaller. Off. */
+  html { height: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   /* min-height, so a short window scrolls from the top instead of cutting the top off */
   body { position: relative; min-height: 100%; margin: 0; }
   body {
