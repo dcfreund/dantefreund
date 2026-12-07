@@ -45,15 +45,19 @@
   @media (prefers-reduced-motion: reduce) { main { animation: none; } nav a { transition: none; } }
   /* the second value keeps the name inside its column on very narrow screens */
   h1 { margin: 0; font-size: min(clamp(2.44rem, 9vw, 3.05rem), calc((100vw - 4rem) / 6.3)); font-weight: 400; letter-spacing: 0.06em; line-height: 1.1; white-space: nowrap; }
-  /* The roles line runs off both edges on purpose. This full-width box clips it,
-     so the page itself is never wider than the screen and cannot scroll sideways.
-     The mask lets the line fade out before it reaches the frame. */
+  /* The roles line: each role once, "violinist" in the middle. On a narrow screen it runs off
+     both edges on purpose. This full-width box clips it, so the page itself is never wider
+     than the screen and cannot scroll sideways, and its mask fades the line out before it
+     reaches the frame. The line's own mask (on p.roles) dims the two outer roles on a wide
+     screen, where the whole line fits, so it still trails off at both ends. */
   .roles-clip { position: relative; left: 50%; width: 100vw; transform: translateX(-50%);
     margin: 0.5rem 0 0; padding: 0.1em 0; overflow: hidden;
     -webkit-mask-image: linear-gradient(to right, transparent 3%, #000 30%, #000 70%, transparent 97%);
             mask-image: linear-gradient(to right, transparent 3%, #000 30%, #000 70%, transparent 97%); }
   p.roles { white-space: nowrap; width: max-content; position: relative; left: 50%; transform: translateX(-50%);
-    margin: 0; font-size: 1.1rem; font-style: italic; color: var(--soft); }
+    margin: 0; font-size: 1.1rem; font-style: italic; color: var(--soft);
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.22) 0%, #000 30%, #000 70%, rgba(0,0,0,0.22) 100%);
+            mask-image: linear-gradient(to right, rgba(0,0,0,0.22) 0%, #000 30%, #000 70%, rgba(0,0,0,0.22) 100%); }
   p.roles #mid { color: var(--ink); font-size: 1.14em; }
   p.roles b { font-weight: 400; font-style: normal; color: var(--accent); padding: 0 0.4em; }
   /* Trim above and below the name. The rules are drawn far past both edges and this
@@ -91,9 +95,68 @@
     p.contact i { display: none; }
   }
   @media (max-width: 19rem) { nav a { letter-spacing: 0.16em; text-indent: 0.16em; } }
+  /* The portrait: one chest-up crop, always centred above the name. The script at the foot of
+     the page sizes it so that photo and text share one screen. Without the script it stays
+     hidden and the page is the plain centred card.
+     Narrow window: the photo runs edge to edge from the top and fades into the name.
+     Wide window (.clear): the photo stands clear of the edges, at most 520px wide, with its top
+     corners cut. The boxes take its width and the lower box repeats the cuts upside down. */
+  .photo { display: none; }
+  .has-photo body { display: block; padding: 0; }
+  .has-photo body::before { z-index: 1; }
+  .has-photo main { position: absolute; z-index: 2; max-width: none; }
+  .has-photo .photo { display: block; position: absolute; z-index: 0; overflow: hidden; opacity: 0; transition: opacity 0.9s ease; }
+  .has-photo .photo.ready { opacity: 1; }
+  .photo img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 0; }
+  .photo i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  .clear .photo i { display: none; }
+  .clear .trim.flip { margin-bottom: 18px; }
+  .clear nav, .clear p.contact { margin-left: auto; margin-right: auto; }
+  .clear nav { width: var(--inner, 100%); gap: 0.6rem; }
+  .clear nav a { height: 3.3rem; padding: 0; display: flex; align-items: center; justify-content: center; }
+  /* The lower box: the same box as the one above it, with its bottom corners cut off.
+     It is an ordinary bordered box, so its straight lines are exactly as crisp as the upper
+     box's at any display scale. (Clipping the box itself made browsers blur its borders on
+     125% and 150% displays.) The inner line is a second bordered frame, ::before. A cover,
+     ::after, then paints each bottom corner: page colour outside the cut, a gold slant, the
+     box's own fill, a bronze slant. The inner slant runs 4px inside the outer one, the same
+     gap as between the straight lines. --fill and --line are registered as colours only so
+     that they can fade on hover in step with the box. */
+  @property --fill { syntax: "<color>"; inherits: true; initial-value: #1f1414; }
+  @property --line { syntax: "<color>"; inherits: true; initial-value: #6b5438; }
+  .clear nav a + a { position: relative; outline: 0; --fill: #1f1414; --line: var(--rule);
+    transition: background-color 0.2s ease, --fill 0.2s ease, --line 0.2s ease; }
+  .clear nav a + a:hover, .clear nav a + a:focus-visible { --fill: #36261e; --line: var(--accent); }
+  .clear nav a + a::before, .clear nav a + a::after { content: ""; position: absolute; pointer-events: none; }
+  .clear nav a + a::before { inset: 3px; border: 1px solid var(--line); }
+  .clear nav a + a::after { inset: -1px; background-repeat: no-repeat; background-size: var(--cut, 0px) var(--cut, 0px);
+    background-position: left bottom, right bottom, left 4px bottom 4px, right 4px bottom 4px;
+    background-image:
+      linear-gradient(to top right, var(--paper) calc(50% - 0.2px), var(--accent) calc(50% + 0.35px), var(--accent) calc(50% + 0.65px), transparent calc(50% + 1.35px)),
+      linear-gradient(to top left, var(--paper) calc(50% - 0.2px), var(--accent) calc(50% + 0.35px), var(--accent) calc(50% + 0.65px), transparent calc(50% + 1.35px)),
+      linear-gradient(to top right, var(--fill) calc(50% - 1.86px), var(--line) calc(50% - 1.31px), var(--line) calc(50% - 1.01px), transparent calc(50% - 0.31px)),
+      linear-gradient(to top left, var(--fill) calc(50% - 1.86px), var(--line) calc(50% - 1.31px), var(--line) calc(50% - 1.01px), transparent calc(50% - 0.31px)); }
+  .clear p.contact { margin-top: 0.7rem; min-width: max-content; }
+  /* A short window: once the photo is down to its smallest size, air is let out of the
+     spacing little by little (--t runs from 0 to 1, set by the script) before the page
+     starts to scroll. Gradual, so nothing jumps while a window is dragged smaller. */
+  .has-photo .trim { margin-bottom: calc(1.15rem - var(--t, 0) * 0.3rem); }
+  .has-photo .trim.flip { margin: calc(1.15rem - var(--t, 0) * 0.3rem) 0 calc(1.75rem - var(--t, 0) * 0.6rem); }
+  .has-photo nav { gap: calc(0.75rem - var(--t, 0) * 0.15rem); }
+  .has-photo nav a { padding-top: calc(1.05rem - var(--t, 0) * 0.2rem); padding-bottom: calc(1.05rem - var(--t, 0) * 0.2rem); }
+  .has-photo p.contact { margin-top: calc(1.1rem - var(--t, 0) * 0.3rem); }
+  .has-photo.clear .trim.flip { margin-bottom: calc(18px - var(--t, 0) * 4px); }
+  .has-photo.clear nav { gap: 0.6rem; }
+  .has-photo.clear nav a { height: calc(3.3rem - var(--t, 0) * 0.3rem); padding-top: 0; padding-bottom: 0; }
+  .has-photo.clear p.contact { margin-top: calc(0.7rem - var(--t, 0) * 0.1rem); }
+  @media (prefers-reduced-motion: reduce) { .has-photo .photo, .clear nav a + a { transition: none; } }
 </style>
 </head>
 <body>
+<div class="photo">
+  <img src="portrait-780.jpg" srcset="portrait-780.jpg 780w, portrait-1200.jpg 1200w" sizes="(min-width: 584px) 520px, 100vw" width="780" height="721" alt="Dante Freund outdoors at sunset, smiling and holding his violin">
+  <i></i>
+</div>
 <main>
   <div class="trim" aria-hidden="true">
     <svg viewBox="0 0 160 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
@@ -104,7 +167,7 @@
     </svg>
   </div>
   <h1>Dante Freund</h1>
-  <div class="roles-clip"><p class="roles" aria-label="violinist, composer, teacher, collaborator, fiddler, baroque violinist">teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b><span id="mid">violinist</span><b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer<b>·</b>violinist<b>·</b>teacher<b>·</b>collaborator<b>·</b>fiddler<b>·</b>baroque violinist<b>·</b>composer</p></div>
+  <div class="roles-clip"><p class="roles" aria-label="violinist, collaborator, teacher, composer, fiddler, baroque violinist">baroque violinist<b>·</b>composer<b>·</b><span id="mid">violinist</span><b>·</b>collaborator<b>·</b>teacher<b>·</b>fiddler</p></div>
   <div class="trim flip" aria-hidden="true">
     <svg viewBox="0 0 160 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
       <path class="inner" d="M-4000 15 H4160"/>
@@ -121,19 +184,86 @@
 </main>
 <script>
 (function(){
-  var d=document, r=d.querySelector('p.roles'), m=d.getElementById('mid'), h=d.querySelector('h1'), p=d.querySelector('p.contact');
-  function c(){
+  var d=document, doc=d.documentElement, body=d.body, main=d.querySelector('main');
+  var roles=d.querySelector('p.roles'), mid=d.getElementById('mid'), h1=d.querySelector('h1');
+  var nav=d.querySelector('nav'), contact=d.querySelector('p.contact'), ph=d.querySelector('.photo');
+
+  function fit(){
     /* keep "violinist" in the middle of the roles line */
-    r.style.transform='none'; var a=r.getBoundingClientRect(), b=m.getBoundingClientRect();
-    r.style.transform='translateX('+(-(b.left+b.width/2-a.left))+'px)';
+    roles.style.transform='none'; var a=roles.getBoundingClientRect(), b=mid.getBoundingClientRect();
+    roles.style.transform='translateX('+(-(b.left+b.width/2-a.left))+'px)';
     /* the name never wider than its column, whatever font the device ends up with */
-    h.style.fontSize=''; var w=h.clientWidth, n=h.scrollWidth;
-    if(n>w+1) h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*w/n)+'px';
+    h1.style.fontSize=''; var w=h1.clientWidth, n=h1.scrollWidth;
+    if(n>w+1) h1.style.fontSize=(parseFloat(getComputedStyle(h1).fontSize)*w/n)+'px';
     /* place and address on two lines when one line does not fit */
-    p.classList.remove('stack'); if(p.scrollWidth>p.clientWidth+1) p.classList.add('stack');
+    contact.classList.remove('stack'); if(contact.scrollWidth>contact.clientWidth+1) contact.classList.add('stack');
   }
-  c(); addEventListener('resize',c);
-  if(d.fonts){ d.fonts.ready.then(c); if(d.fonts.addEventListener) d.fonts.addEventListener('loadingdone',c); }
+
+  var img=ph&&ph.querySelector('img'), veil=ph&&ph.querySelector('i');
+  var A=1574/1454,   /* the picture's width over its height */
+      MAX=520,       /* the widest the photo gets */
+      MINW=300,      /* the narrowest it gets when it stands clear (the boxes need that much); below that the page scrolls */
+      FACE=.578;     /* how far down the picture the beard ends */
+  /* The window's height with a phone's toolbars showing. It stays the same while they slide
+     away during a scroll, so the photo does not change size under the reader's thumb. */
+  var probe=d.createElement('div');
+  probe.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+  function cl(x,a,b){return Math.max(a,Math.min(b,x));}
+  function px(n){return Math.round(n)+'px';}
+  function pc(n){return Math.round(n*1000)/10+'%';}
+
+  function layout(){
+    var w=doc.clientWidth, h=probe.offsetHeight||window.innerHeight, rem=parseFloat(getComputedStyle(doc).fontSize)||16;
+    var clear=w>=MAX+4*rem, pad=cl(.07*h,34,62);
+    doc.classList.toggle('clear',clear); doc.style.setProperty('--t','0');
+    var mw=Math.round(Math.min(clear?MAX+12:24*rem, w-4*rem));
+    main.style.width=mw+'px'; main.style.left=Math.floor((w-mw)/2)+'px';
+    fit();
+    /* The whole picture shows at every size: the photo keeps the picture's own shape and only
+       ever changes size. Wide window: between MINW and MAX wide. Narrow window: edge to edge. */
+    var bh=main.offsetHeight, top=clear?34:0, gap=clear?18:-28;      /* 34 above the photo and 18 under it; on a phone the name overlaps the faded foot by 28 */
+    var lo=(clear?MINW:w)/A, hi=(clear?MAX:w)/A, room=h-top-gap-bh-pad;
+    if(room<lo){
+      /* not enough height for the smallest photo: let air out of the margins and the spacing, just as far as needed */
+      doc.style.setProperty('--t','1');
+      var dTop=clear?6:0, dGap=clear?4:24, dPad=pad-30;             /* on a phone the name may also climb 24 further up the faded foot */
+      var save=(bh-main.offsetHeight)+dTop+dGap+dPad, t=save>0?cl((lo-room+1)/save,0,1):1;
+      doc.style.setProperty('--t',t.toFixed(3)); top-=t*dTop; gap-=t*dGap; pad-=t*dPad; bh=main.offsetHeight; room=h-top-gap-bh-pad;
+    }
+    var H=Math.floor(cl(room,lo,hi)+.01), W=clear?Math.round(H*A):w;
+    var total=top+H+gap+bh+pad, oy=clear?Math.max(0,Math.round((h-total)/2)):0, y=Math.round(oy+top);
+    /* whole pixels only, and the text column is placed from the photo's left edge, so photo
+       and boxes line up exactly at any window width */
+    var x=Math.floor((w-W)/2);
+    if(clear){ main.style.width=(W+12)+'px'; main.style.left=(x-6)+'px'; fit(); }
+    ph.style.left=x+'px'; ph.style.top=y+'px'; ph.style.width=W+'px'; ph.style.height=H+'px';
+    main.style.top=Math.round(y+H+gap)+'px';
+    body.style.minHeight=(oy+total>h+1?Math.ceil(oy+total):h)+'px';
+    if(!clear){
+      /* the last 100px fade into the page colour, never starting higher than just under the beard */
+      var f=cl(Math.max(FACE+.03,1-100/H),.6,.86), k=1-f;
+      veil.style.background='linear-gradient(to bottom,rgba(26,15,15,.12) 0%,rgba(26,15,15,0) 27%,rgba(26,15,15,0) '+pc(f)+',rgba(26,15,15,.55) '+pc(f+.47*k)+',rgba(26,15,15,.93) '+pc(f+.79*k)+',#1a0f0f 100%)';
+      ph.style.clipPath=''; main.style.removeProperty('--inner'); main.style.removeProperty('--cut'); contact.style.width='';
+      return;
+    }
+    var c=Math.round(W*.054);                                      /* size of the corner cut */
+    ph.style.clipPath='polygon('+c+'px 0,'+(W-c)+'px 0,100% '+c+'px,100% 100%,0 100%,0 '+c+'px)';
+    main.style.setProperty('--inner',W+'px');
+    main.style.setProperty('--cut',c+'px');
+    /* the contact line ends where the lower box's cuts would land if they ran on down through it */
+    var drop=parseFloat(getComputedStyle(contact).marginTop)+contact.offsetHeight*.78;
+    contact.style.width=Math.max(0,W-2*Math.round(c+drop))+'px';
+  }
+
+  var go=fit;
+  if(ph&&img&&doc.classList&&window.getComputedStyle){
+    body.appendChild(probe); doc.classList.add('has-photo');
+    go=function(){ layout(); layout(); };                          /* twice: the first pass can add a scrollbar */
+    var ready=function(){ ph.classList.add('ready'); };
+    if(img.complete&&img.naturalWidth) ready(); else img.addEventListener('load',ready);
+  }
+  go(); addEventListener('resize',go);
+  if(d.fonts){ if(d.fonts.ready) d.fonts.ready.then(go); if(d.fonts.addEventListener) d.fonts.addEventListener('loadingdone',go); }
 })();
 </script>
 </body>
