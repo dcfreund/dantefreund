@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1a0f0f">
 <title>Dante Freund · Violinist, Composer, Teacher</title>
-<meta name="description" content="Dante Freund: violinist, composer and teacher. Résumé and curriculum vitae.">
+<meta name="description" content="Dante Freund: violinist, composer and teacher. Recital program, résumé and curriculum vitae.">
 <style>
   /* Scale: every size is a step of 1.25 from the 1rem base (1, 1.25, 1.56 ... 3.05).
      Spacing: multiples of one 0.5rem unit, tighter inside a group than between groups. */
@@ -24,6 +24,11 @@
   /* iPhone Safari enlarges text in lines much wider than the screen. In the roles line it
      enlarged every role except the centre one, which made "violinist" look smaller. Off. */
   html { height: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  /* Narrower than 320px (a phone at 125% page zoom or more), the type scale follows the
+     width, so the whole page shrinks together and keeps its shape. Before, the text and
+     frame kept growing with the zoom while the photo could not, and the page came apart.
+     Every length that should take part is in rem for that reason, lines included. */
+  html { font-size: min(100%, 5vw); }
   /* min-height, so a short window scrolls from the top instead of cutting the top off */
   body { position: relative; min-height: 100%; margin: 0; }
   body {
@@ -38,7 +43,7 @@
      with the content instead of cutting across it. */
   body::before {
     content: ""; position: absolute; inset: 0.9rem; pointer-events: none;
-    border: 1px solid var(--rule); outline: 1px solid var(--rule); outline-offset: -0.4rem; opacity: 0.7;
+    border: 0.0625rem solid var(--rule); outline: 0.0625rem solid var(--rule); outline-offset: -0.4rem; opacity: 0.7;
   }
   main { width: 100%; max-width: 24rem; min-width: 0; text-align: center; animation: rise 0.9s ease-out both; }
   @keyframes rise { from { opacity: 0; transform: translateY(0.6rem); } to { opacity: 1; transform: none; } }
@@ -71,11 +76,13 @@
   .trim .inner { stroke: var(--rule); stroke-width: 1.05; }
   .trim.flip { margin: 1.15rem 0 1.75rem; }
   .trim.flip svg { transform: scaleY(-1); }
-  /* Two separate boxes. The inner rule repeats the double line of the page frame. */
-  nav { display: grid; gap: 0.75rem; }
+  /* Three boxes: one across the top, two halves under it. The inner rule repeats the
+     double line of the page frame. */
+  nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
+  nav a:first-child { grid-column: 1 / -1; }
   nav a {
     display: block; padding: 1.05rem 0; color: inherit; text-decoration: none;
-    background: rgba(241, 231, 214, 0.024); border: 1px solid var(--accent); outline: 1px solid var(--rule); outline-offset: -5px;
+    background: rgba(241, 231, 214, 0.024); border: 0.0625rem solid var(--accent); outline: 0.0625rem solid var(--rule); outline-offset: -0.3125rem;
     font-size: 0.9rem; font-weight: 400; letter-spacing: 0.24em; text-indent: 0.24em; text-transform: uppercase;
     transition: background-color 0.2s ease, outline-color 0.2s ease;
   }
@@ -83,7 +90,7 @@
   /* Place and address share one line the width of the boxes, joined by a rule. */
   p.contact { display: flex; align-items: center; gap: 0.7rem; margin: 1.1rem 0 0;
     font-size: 0.95rem; color: var(--soft); white-space: nowrap; }
-  p.contact i { flex: 1 1 auto; min-width: 0.75rem; height: 1px; background: var(--rule); }
+  p.contact i { flex: 1 1 auto; min-width: 0.75rem; height: 0.0625rem; background: var(--rule); }
   p.contact a { color: inherit; text-decoration: none; }
   p.contact a:hover, p.contact a:focus-visible { color: var(--ink); }
   /* Too narrow for one line: place above address, no rule. The script adds .stack whenever
@@ -94,13 +101,13 @@
     p.contact { flex-direction: column; gap: 0.25rem; }
     p.contact i { display: none; }
   }
-  @media (max-width: 19rem) { nav a { letter-spacing: 0.16em; text-indent: 0.16em; } }
   /* The portrait: one chest-up crop, always centred above the name. The script at the foot of
      the page sizes it so that photo and text share one screen. Without the script it stays
      hidden and the page is the plain centred card.
      Narrow window: the photo runs edge to edge from the top and fades into the name.
-     Wide window (.clear): the photo stands clear of the edges, at most 520px wide, with its top
-     corners cut. The boxes take its width and the lower box repeats the cuts upside down. */
+     Wide window (.clear, 480px and up): the photo stands clear of the edges, at most 520px
+     wide, with its top corners cut. The boxes take its width and the two lower boxes repeat
+     the cuts upside down. */
   .photo { display: none; }
   .has-photo body { display: block; padding: 0; }
   .has-photo body::before { z-index: 1; }
@@ -110,18 +117,22 @@
   .photo img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 0; }
   .photo i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
   .clear .photo i { display: none; }
-  .clear .trim.flip { margin-bottom: 18px; }
+  .clear .trim.flip { margin-bottom: 1.125rem; }
   .clear nav, .clear p.contact { margin-left: auto; margin-right: auto; }
   .clear nav { width: var(--inner, 100%); gap: 0.6rem; }
-  .clear nav a { height: 3.3rem; padding: 0; display: flex; align-items: center; justify-content: center; }
-  /* The lower box: the same box as the one above it, with its bottom corners cut off.
-     It is an ordinary bordered box, so its straight lines are exactly as crisp as the upper
-     box's at any display scale. (Clipping the box itself made browsers blur its borders on
-     125% and 150% displays.) The inner line is a second bordered frame, ::before. A cover,
-     ::after, then paints each bottom corner: page colour outside the cut, a gold slant, the
-     box's own fill, a bronze slant. The inner slant runs 4px inside the outer one, the same
-     gap as between the straight lines. --fill and --line are registered as colours only so
-     that they can fade on hover in step with the box. */
+  .clear nav a { height: 3.3rem; padding: 0; display: flex; align-items: center; justify-content: center;
+    border-width: 1px; outline-width: 1px; outline-offset: -5px; }
+  /* The two lower boxes are ordinary bordered boxes, so their straight lines are exactly as
+     crisp as the top box's at any display scale. Each has its outer bottom corner cut off,
+     so together they repeat the photo's cuts upside down. The inner line is a second
+     bordered frame, ::before. A cover, ::after, repaints the cut corner in four layers.
+     From the top: the gold slant, page colour outside the cut, the bronze slant, the box's
+     own fill. The page colour reaches 2px past the box and the fill 1px past the inner
+     frame, so no sliver of the hidden corner can show at any zoom (Safari showed one at
+     some sizes when the cover stopped exactly at the edge). The slants themselves stop at
+     the lines they join. The inner slant runs 4px inside the outer one, the same gap as
+     between the straight lines. --fill and --line are registered as colours only so that
+     they can fade on hover in step with the box. */
   @property --fill { syntax: "<color>"; inherits: true; initial-value: #1f1414; }
   @property --line { syntax: "<color>"; inherits: true; initial-value: #6b5438; }
   .clear nav a + a { position: relative; outline: 0; --fill: #1f1414; --line: var(--rule);
@@ -129,13 +140,19 @@
   .clear nav a + a:hover, .clear nav a + a:focus-visible { --fill: #36261e; --line: var(--accent); }
   .clear nav a + a::before, .clear nav a + a::after { content: ""; position: absolute; pointer-events: none; }
   .clear nav a + a::before { inset: 3px; border: 1px solid var(--line); }
-  .clear nav a + a::after { inset: -1px; background-repeat: no-repeat; background-size: var(--cut, 0px) var(--cut, 0px);
-    background-position: left bottom, right bottom, left 4px bottom 4px, right 4px bottom 4px;
-    background-image:
-      linear-gradient(to top right, var(--paper) calc(50% - 0.2px), var(--accent) calc(50% + 0.35px), var(--accent) calc(50% + 0.65px), transparent calc(50% + 1.35px)),
-      linear-gradient(to top left, var(--paper) calc(50% - 0.2px), var(--accent) calc(50% + 0.35px), var(--accent) calc(50% + 0.65px), transparent calc(50% + 1.35px)),
-      linear-gradient(to top right, var(--fill) calc(50% - 1.86px), var(--line) calc(50% - 1.31px), var(--line) calc(50% - 1.01px), transparent calc(50% - 0.31px)),
-      linear-gradient(to top left, var(--fill) calc(50% - 1.86px), var(--line) calc(50% - 1.31px), var(--line) calc(50% - 1.01px), transparent calc(50% - 0.31px)); }
+  /* Positions along each slant are written as percentages of the corner tile, never in px:
+     Safari does not scale px inside a gradient when the page is zoomed, which left the
+     slants hair-thin. --u is one pixel on that scale (--cn is the cut size as a number). */
+  .clear nav a + a::after { inset: -3px; background-repeat: no-repeat; --c: var(--cut, 0px); --u: calc(70.71% / var(--cn, 28));
+    background-size: var(--c) var(--c), calc(var(--c) + 4px) calc(var(--c) + 4px), var(--c) var(--c), calc(var(--c) - 0.34px) calc(var(--c) - 0.34px);
+    --gold: transparent calc(50% - 0.2 * var(--u)), var(--accent) calc(50% + 0.35 * var(--u)), var(--accent) calc(50% + 0.65 * var(--u)), transparent calc(50% + 1.35 * var(--u));
+    --bronze: transparent calc(50% - 1.86 * var(--u)), var(--line) calc(50% - 1.31 * var(--u)), var(--line) calc(50% - 1.01 * var(--u)), transparent calc(50% - 0.31 * var(--u)); }
+  .clear nav a:nth-child(2)::after { background-position: left 2px bottom 2px, left bottom, left 6px bottom 6px, left 5px bottom 5px;
+    background-image: linear-gradient(to top right, var(--gold)), linear-gradient(to top right, var(--paper) 50%, transparent 50%),
+                      linear-gradient(to top right, var(--bronze)), linear-gradient(to top right, var(--fill) 50%, transparent 50%); }
+  .clear nav a:nth-child(3)::after { background-position: right 2px bottom 2px, right bottom, right 6px bottom 6px, right 5px bottom 5px;
+    background-image: linear-gradient(to top left, var(--gold)), linear-gradient(to top left, var(--paper) 50%, transparent 50%),
+                      linear-gradient(to top left, var(--bronze)), linear-gradient(to top left, var(--fill) 50%, transparent 50%); }
   .clear p.contact { margin-top: 0.7rem; min-width: max-content; }
   /* A short window: once the photo is down to its smallest size, air is let out of the
      spacing little by little (--t runs from 0 to 1, set by the script) before the page
@@ -145,7 +162,7 @@
   .has-photo nav { gap: calc(0.75rem - var(--t, 0) * 0.15rem); }
   .has-photo nav a { padding-top: calc(1.05rem - var(--t, 0) * 0.2rem); padding-bottom: calc(1.05rem - var(--t, 0) * 0.2rem); }
   .has-photo p.contact { margin-top: calc(1.1rem - var(--t, 0) * 0.3rem); }
-  .has-photo.clear .trim.flip { margin-bottom: calc(18px - var(--t, 0) * 4px); }
+  .has-photo.clear .trim.flip { margin-bottom: calc(1.125rem - var(--t, 0) * 0.25rem); }
   .has-photo.clear nav { gap: 0.6rem; }
   .has-photo.clear nav a { height: calc(3.3rem - var(--t, 0) * 0.3rem); padding-top: 0; padding-bottom: 0; }
   .has-photo.clear p.contact { margin-top: calc(0.7rem - var(--t, 0) * 0.1rem); }
@@ -154,7 +171,7 @@
 </head>
 <body>
 <div class="photo">
-  <img src="portrait-780.jpg" srcset="portrait-780.jpg 780w, portrait-1200.jpg 1200w" sizes="(min-width: 584px) 520px, 100vw" width="780" height="721" alt="Dante Freund outdoors at sunset, smiling and holding his violin">
+  <img src="portrait-780.jpg" srcset="portrait-780.jpg 780w, portrait-1200.jpg 1200w" sizes="(min-width: 480px) 520px, 100vw" width="780" height="721" alt="Dante Freund outdoors at sunset, smiling and holding his violin">
   <i></i>
 </div>
 <main>
@@ -177,8 +194,9 @@
     </svg>
   </div>
   <nav aria-label="Documents">
+    <a href="recital-program.pdf">Recital Program</a>
     <a href="Dante_Freund_Resume.pdf">Résumé</a>
-    <a href="Dante_Freund_CV.pdf">Curriculum Vitae</a>
+    <a href="Dante_Freund_CV.pdf" aria-label="Curriculum vitae" title="Curriculum vitae">CV</a>
   </nav>
   <p class="contact"><span>Central Illinois</span><i aria-hidden="true"></i><a href="mailto:dante.c.freund@gmail.com">dante.c.freund@gmail.com</a></p>
 </main>
@@ -186,7 +204,11 @@
 (function(){
   var d=document, doc=d.documentElement, body=d.body, main=d.querySelector('main');
   var roles=d.querySelector('p.roles'), mid=d.getElementById('mid'), h1=d.querySelector('h1');
-  var nav=d.querySelector('nav'), contact=d.querySelector('p.contact'), ph=d.querySelector('.photo');
+  var contact=d.querySelector('p.contact'), ph=d.querySelector('.photo');
+
+  /* Below 320px wide the type scale follows the width (see the style sheet). Set here as
+     well, because Safari ignores vw in the root font size while its page zoom is on. */
+  function scale(){ var vw=doc.clientWidth; doc.style.fontSize=vw<320?(vw/20)+'px':''; }
 
   function fit(){
     /* keep "violinist" in the middle of the roles line */
@@ -209,24 +231,26 @@
   var probe=d.createElement('div');
   probe.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
   function cl(x,a,b){return Math.max(a,Math.min(b,x));}
-  function px(n){return Math.round(n)+'px';}
   function pc(n){return Math.round(n*1000)/10+'%';}
 
   function layout(){
+    scale();
     var w=doc.clientWidth, h=probe.offsetHeight||window.innerHeight, rem=parseFloat(getComputedStyle(doc).fontSize)||16;
-    var clear=w>=MAX+4*rem, pad=cl(.07*h,34,62);
+    /* 30rem (480px) and wider: the photo stands clear of the edges. Narrower: edge to edge. */
+    var clear=w>=30*rem, wide=Math.min(MAX,w-4*rem), pad=cl(.07*h,2.125*rem,3.875*rem);
     doc.classList.toggle('clear',clear); doc.style.setProperty('--t','0');
-    var mw=Math.round(Math.min(clear?MAX+12:24*rem, w-4*rem));
+    var mw=Math.round(clear?wide+12:Math.min(24*rem,w-4*rem));
     main.style.width=mw+'px'; main.style.left=Math.floor((w-mw)/2)+'px';
     fit();
     /* The whole picture shows at every size: the photo keeps the picture's own shape and only
-       ever changes size. Wide window: between MINW and MAX wide. Narrow window: edge to edge. */
-    var bh=main.offsetHeight, top=clear?34:0, gap=clear?18:-28;      /* 34 above the photo and 18 under it; on a phone the name overlaps the faded foot by 28 */
-    var lo=(clear?MINW:w)/A, hi=(clear?MAX:w)/A, room=h-top-gap-bh-pad;
+       ever changes size. Wide window: between MINW and MAX wide. Narrow window: edge to edge.
+       Wide: 34px above the photo and 18 under it. Narrow: the name overlaps the faded foot by 28. */
+    var bh=main.offsetHeight, top=clear?2.125*rem:0, gap=clear?1.125*rem:-1.75*rem;
+    var lo=(clear?MINW:w)/A, hi=(clear?wide:w)/A, room=h-top-gap-bh-pad;
     if(room<lo){
       /* not enough height for the smallest photo: let air out of the margins and the spacing, just as far as needed */
       doc.style.setProperty('--t','1');
-      var dTop=clear?6:0, dGap=clear?4:24, dPad=pad-30;             /* on a phone the name may also climb 24 further up the faded foot */
+      var dTop=clear?.375*rem:0, dGap=clear?.25*rem:1.5*rem, dPad=pad-1.875*rem;   /* on a phone the name may also climb 24 further up the faded foot */
       var save=(bh-main.offsetHeight)+dTop+dGap+dPad, t=save>0?cl((lo-room+1)/save,0,1):1;
       doc.style.setProperty('--t',t.toFixed(3)); top-=t*dTop; gap-=t*dGap; pad-=t*dPad; bh=main.offsetHeight; room=h-top-gap-bh-pad;
     }
@@ -241,28 +265,37 @@
     body.style.minHeight=(oy+total>h+1?Math.ceil(oy+total):h)+'px';
     if(!clear){
       /* the last 100px fade into the page colour, never starting higher than just under the beard */
-      var f=cl(Math.max(FACE+.03,1-100/H),.6,.86), k=1-f;
+      var f=cl(Math.max(FACE+.03,1-6.25*rem/H),.6,.86), k=1-f;
       veil.style.background='linear-gradient(to bottom,rgba(26,15,15,.12) 0%,rgba(26,15,15,0) 27%,rgba(26,15,15,0) '+pc(f)+',rgba(26,15,15,.55) '+pc(f+.47*k)+',rgba(26,15,15,.93) '+pc(f+.79*k)+',#1a0f0f 100%)';
-      ph.style.clipPath=''; main.style.removeProperty('--inner'); main.style.removeProperty('--cut'); contact.style.width='';
+      ph.style.clipPath=''; main.style.removeProperty('--inner'); main.style.removeProperty('--cut'); main.style.removeProperty('--cn'); contact.style.width='';
       return;
     }
     var c=Math.round(W*.054);                                      /* size of the corner cut */
     ph.style.clipPath='polygon('+c+'px 0,'+(W-c)+'px 0,100% '+c+'px,100% 100%,0 100%,0 '+c+'px)';
     main.style.setProperty('--inner',W+'px');
-    main.style.setProperty('--cut',c+'px');
-    /* the contact line ends where the lower box's cuts would land if they ran on down through it */
+    main.style.setProperty('--cut',c+'px'); main.style.setProperty('--cn',c);
+    /* the contact line ends where the lower boxes' cuts would land if they ran on down through it */
     var drop=parseFloat(getComputedStyle(contact).marginTop)+contact.offsetHeight*.78;
     contact.style.width=Math.max(0,W-2*Math.round(c+drop))+'px';
   }
 
-  var go=fit;
+  /* The size the browser is showing the page at. Read without the scrollbar and without
+     pinch zoom, so that neither of them can set off a new layout. */
+  function size(){ return Math.max(window.innerWidth||0,doc.clientWidth)+'x'+(probe.offsetHeight||window.innerHeight); }
+  var seen='', go=function(){ seen=size(); scale(); fit(); };
   if(ph&&img&&doc.classList&&window.getComputedStyle){
     body.appendChild(probe); doc.classList.add('has-photo');
-    go=function(){ layout(); layout(); };                          /* twice: the first pass can add a scrollbar */
+    go=function(){ seen=size(); layout(); layout(); };             /* twice: the first pass can add a scrollbar */
     var ready=function(){ ph.classList.add('ready'); };
     if(img.complete&&img.naturalWidth) ready(); else img.addEventListener('load',ready);
   }
-  go(); addEventListener('resize',go);
+  go(); addEventListener('resize',go); addEventListener('orientationchange',go); addEventListener('pageshow',go);
+  /* Safari on a phone does not always send "resize" when the page zoom changes. This
+     watches the page's own size instead and lays it out again whenever that has changed. */
+  if(window.ResizeObserver){
+    var ro=new ResizeObserver(function(){ requestAnimationFrame(function(){ if(size()!==seen) go(); }); });
+    ro.observe(doc); if(probe.parentNode) ro.observe(probe);
+  }
   if(d.fonts){ if(d.fonts.ready) d.fonts.ready.then(go); if(d.fonts.addEventListener) d.fonts.addEventListener('loadingdone',go); }
 })();
 </script>
