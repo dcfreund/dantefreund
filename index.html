@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1a0f0f">
 <title>Dante Freund · Violinist, Composer, Teacher</title>
-<meta name="description" content="Dante Freund: violinist, composer and teacher. Recital program, résumé and curriculum vitae.">
+<meta name="description" content="Dante Freund: violinist, composer and teacher. Bio, recital program, résumé and curriculum vitae.">
 <style>
   /* Scale: every size is a step of 1.25 from the 1rem base (1, 1.25, 1.56 ... 3.05).
      Spacing: multiples of one 0.5rem unit, tighter inside a group than between groups. */
@@ -47,7 +47,7 @@
   }
   main { width: 100%; max-width: 24rem; min-width: 0; text-align: center; animation: rise 0.9s ease-out both; }
   @keyframes rise { from { opacity: 0; transform: translateY(0.6rem); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { main { animation: none; } nav a { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { main { animation: none; } nav > a, .bio { transition: none; } }
   /* the second value keeps the name inside its column on very narrow screens */
   h1 { margin: 0; font-size: min(clamp(2.44rem, 9vw, 3.05rem), calc((100vw - 4rem) / 6.3)); font-weight: 400; letter-spacing: 0.06em; line-height: 1.1; white-space: nowrap; }
   /* The roles line: each role once, "violinist" in the middle. On a narrow screen it runs off
@@ -76,17 +76,42 @@
   .trim .inner { stroke: var(--rule); stroke-width: 1.05; }
   .trim.flip { margin: 1.15rem 0 1.75rem; }
   .trim.flip svg { transform: scaleY(-1); }
-  /* Three boxes: one across the top, two halves under it. The inner rule repeats the
-     double line of the page frame. */
-  nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
-  nav a:first-child { grid-column: 1 / -1; }
-  nav a {
+  /* Two boxes: the recital program, and under it the Bio box, which opens downward to show
+     the bio with the résumé and CV links at its foot. The inner rule repeats the double line
+     of the page frame. */
+  nav { display: grid; gap: 0.75rem; }
+  nav > a, .bio summary {
     display: block; padding: 1.05rem 0; color: inherit; text-decoration: none;
     background: rgba(241, 231, 214, 0.024); border: 0.0625rem solid var(--accent); outline: 0.0625rem solid var(--rule); outline-offset: -0.3125rem;
     font-size: 0.9rem; font-weight: 400; letter-spacing: 0.24em; text-indent: 0.24em; text-transform: uppercase;
     transition: background-color 0.2s ease, outline-color 0.2s ease;
   }
-  nav a:hover, nav a:focus-visible { background: rgba(196, 154, 104, 0.165); outline-color: var(--accent); }
+  nav > a:hover, nav > a:focus-visible { background: rgba(196, 154, 104, 0.165); outline-color: var(--accent); }
+  /* The Bio box. The box is the wrapper; its label is the summary of a details element, so
+     it opens and closes even with scripts off. The script only adds the animation. */
+  .bio { position: relative; background: rgba(241, 231, 214, 0.024);
+    border: 0.0625rem solid var(--accent); outline: 0.0625rem solid var(--rule); outline-offset: -0.3125rem;
+    transition: background-color 0.2s ease, outline-color 0.2s ease; }
+  .bio summary { background: none; border: 0; outline: 0; cursor: pointer; list-style: none;
+    -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: color 0.2s ease; }
+  .bio summary::-webkit-details-marker { display: none; }
+  .bio summary::marker { content: ""; }
+  .bio summary b { font-weight: 400; color: var(--accent); padding: 0 0.12em; }
+  .bio:has(> details:not([open]) > summary:hover), .bio:has(summary:focus-visible) {
+    background: rgba(196, 154, 104, 0.165); outline-color: var(--accent); }
+  .bio details[open] > summary:hover { color: var(--accent); }
+  /* Browsers without :has get the usual focus ring on the label instead. */
+  @supports not selector(:has(a)) { .bio summary:focus-visible { outline: 1px solid var(--accent); outline-offset: -0.6rem; } }
+  .bio-text { padding: 0.15rem 1.35rem 1.5rem; text-align: left; }
+  .bio-text::before { content: ""; display: block; width: 2.5rem; height: 0.0625rem; margin: 0 auto 1.2rem; background: var(--rule); }
+  .bio-text p { margin: 0 0 0.8em; font-size: 1rem; line-height: 1.55; color: #e4d7c4; }
+  .bio-text .nw { white-space: nowrap; }
+  .bio-text .docs { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin: 1.3rem 0 0;
+    font-size: 0.82rem; line-height: 1.4; letter-spacing: 0.22em; text-indent: 0.22em; text-transform: uppercase; }
+  .bio-text .docs a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--rule);
+    text-decoration-thickness: 0.0625rem; text-underline-offset: 0.4em; transition: color 0.2s ease, text-decoration-color 0.2s ease; }
+  .bio-text .docs a:hover, .bio-text .docs a:focus-visible { color: var(--ink); text-decoration-color: var(--accent); }
+  .bio-text .docs i { width: 2.5rem; height: 0.0625rem; background: var(--rule); }
   /* Place and address share one line the width of the boxes, joined by a rule. */
   p.contact { display: flex; align-items: center; gap: 0.7rem; margin: 1.1rem 0 0;
     font-size: 0.95rem; color: var(--soft); white-space: nowrap; }
@@ -120,39 +145,43 @@
   .clear .trim.flip { margin-bottom: 1.125rem; }
   .clear nav, .clear p.contact { margin-left: auto; margin-right: auto; }
   .clear nav { width: var(--inner, 100%); gap: 0.6rem; }
-  .clear nav a { height: 3.3rem; padding: 0; display: flex; align-items: center; justify-content: center;
+  .clear nav > a { height: 3.3rem; padding: 0; display: flex; align-items: center; justify-content: center;
     border-width: 1px; outline-width: 1px; outline-offset: -5px; }
-  /* The two lower boxes are ordinary bordered boxes, so their straight lines are exactly as
-     crisp as the top box's at any display scale. Each has its outer bottom corner cut off,
-     so together they repeat the photo's cuts upside down. The inner line is a second
-     bordered frame, ::before. A cover, ::after, repaints the cut corner in four layers.
-     From the top: the gold slant, page colour outside the cut, the bronze slant, the box's
-     own fill. The page colour reaches 2px past the box and the fill 1px past the inner
-     frame, so no sliver of the hidden corner can show at any zoom (Safari showed one at
-     some sizes when the cover stopped exactly at the edge). The slants themselves stop at
-     the lines they join. The inner slant runs 4px inside the outer one, the same gap as
-     between the straight lines. --fill and --line are registered as colours only so that
-     they can fade on hover in step with the box. */
+  /* The summary keeps display: block (Safari ignores flex on a summary) and gets its height
+     from its line height instead. */
+  .clear .bio summary { padding: 0; height: calc(3.3rem - 2px); line-height: calc(3.3rem - 2px); }
+  /* The Bio box is an ordinary bordered box, so its straight lines are exactly as crisp as the
+     top box's at any display scale. Its two bottom corners are cut off, so it repeats the
+     photo's cuts upside down, open or closed. The inner line is a second bordered frame,
+     ::before. A cover, ::after, repaints each cut corner in four layers. From the top: the
+     gold slant, page colour outside the cut, the bronze slant, the box's own fill. The page
+     colour reaches 2px past the box and the fill 1px past the inner frame, so no sliver of
+     the hidden corner can show at any zoom. The slants stop at the lines they join; the
+     inner one runs 4px inside the outer one, the same gap as between the straight lines.
+     --fill and --line are registered as colours only so that they can fade on hover in step
+     with the box. */
   @property --fill { syntax: "<color>"; inherits: true; initial-value: #1f1414; }
   @property --line { syntax: "<color>"; inherits: true; initial-value: #6b5438; }
-  .clear nav a + a { position: relative; outline: 0; --fill: #1f1414; --line: var(--rule);
+  .clear .bio { border-width: 1px; outline: 0; --fill: #1f1414; --line: var(--rule);
     transition: background-color 0.2s ease, --fill 0.2s ease, --line 0.2s ease; }
-  .clear nav a + a:hover, .clear nav a + a:focus-visible { --fill: #36261e; --line: var(--accent); }
-  .clear nav a + a::before, .clear nav a + a::after { content: ""; position: absolute; pointer-events: none; }
-  .clear nav a + a::before { inset: 3px; border: 1px solid var(--line); }
+  .clear .bio:has(> details:not([open]) > summary:hover), .clear .bio:has(summary:focus-visible) { --fill: #36261e; --line: var(--accent); }
+  .clear .bio::before, .clear .bio::after { content: ""; position: absolute; pointer-events: none; }
+  .clear .bio::before { inset: 3px; border: 1px solid var(--line); }
   /* Positions along each slant are written as percentages of the corner tile, never in px:
      Safari does not scale px inside a gradient when the page is zoomed, which left the
      slants hair-thin. --u is one pixel on that scale (--cn is the cut size as a number). */
-  .clear nav a + a::after { inset: -3px; background-repeat: no-repeat; --c: var(--cut, 0px); --u: calc(70.71% / var(--cn, 28));
-    background-size: var(--c) var(--c), calc(var(--c) + 4px) calc(var(--c) + 4px), var(--c) var(--c), calc(var(--c) - 0.34px) calc(var(--c) - 0.34px);
+  .clear .bio::after { inset: -3px; background-repeat: no-repeat; --c: var(--cut, 0px); --u: calc(70.71% / var(--cn, 28));
     --gold: transparent calc(50% - 0.2 * var(--u)), var(--accent) calc(50% + 0.35 * var(--u)), var(--accent) calc(50% + 0.65 * var(--u)), transparent calc(50% + 1.35 * var(--u));
-    --bronze: transparent calc(50% - 1.86 * var(--u)), var(--line) calc(50% - 1.31 * var(--u)), var(--line) calc(50% - 1.01 * var(--u)), transparent calc(50% - 0.31 * var(--u)); }
-  .clear nav a:nth-child(2)::after { background-position: left 2px bottom 2px, left bottom, left 6px bottom 6px, left 5px bottom 5px;
-    background-image: linear-gradient(to top right, var(--gold)), linear-gradient(to top right, var(--paper) 50%, transparent 50%),
-                      linear-gradient(to top right, var(--bronze)), linear-gradient(to top right, var(--fill) 50%, transparent 50%); }
-  .clear nav a:nth-child(3)::after { background-position: right 2px bottom 2px, right bottom, right 6px bottom 6px, right 5px bottom 5px;
-    background-image: linear-gradient(to top left, var(--gold)), linear-gradient(to top left, var(--paper) 50%, transparent 50%),
-                      linear-gradient(to top left, var(--bronze)), linear-gradient(to top left, var(--fill) 50%, transparent 50%); }
+    --bronze: transparent calc(50% - 1.86 * var(--u)), var(--line) calc(50% - 1.31 * var(--u)), var(--line) calc(50% - 1.01 * var(--u)), transparent calc(50% - 0.31 * var(--u));
+    background-size: var(--c) var(--c), var(--c) var(--c), calc(var(--c) + 4px) calc(var(--c) + 4px), calc(var(--c) + 4px) calc(var(--c) + 4px),
+                     var(--c) var(--c), var(--c) var(--c), calc(var(--c) - 0.34px) calc(var(--c) - 0.34px), calc(var(--c) - 0.34px) calc(var(--c) - 0.34px);
+    background-position: left 2px bottom 2px, right 2px bottom 2px, left bottom, right bottom,
+                         left 6px bottom 6px, right 6px bottom 6px, left 5px bottom 5px, right 5px bottom 5px;
+    background-image: linear-gradient(to top right, var(--gold)), linear-gradient(to top left, var(--gold)),
+                      linear-gradient(to top right, var(--paper) 50%, transparent 50%), linear-gradient(to top left, var(--paper) 50%, transparent 50%),
+                      linear-gradient(to top right, var(--bronze)), linear-gradient(to top left, var(--bronze)),
+                      linear-gradient(to top right, var(--fill) 50%, transparent 50%), linear-gradient(to top left, var(--fill) 50%, transparent 50%); }
+  .clear .bio-text { padding: 0.15rem 1.6rem 1.6rem; }
   .clear p.contact { margin-top: 0.7rem; min-width: max-content; }
   /* A short window: once the photo is down to its smallest size, air is let out of the
      spacing little by little (--t runs from 0 to 1, set by the script) before the page
@@ -160,13 +189,14 @@
   .has-photo .trim { margin-bottom: calc(1.15rem - var(--t, 0) * 0.3rem); }
   .has-photo .trim.flip { margin: calc(1.15rem - var(--t, 0) * 0.3rem) 0 calc(1.75rem - var(--t, 0) * 0.6rem); }
   .has-photo nav { gap: calc(0.75rem - var(--t, 0) * 0.15rem); }
-  .has-photo nav a { padding-top: calc(1.05rem - var(--t, 0) * 0.2rem); padding-bottom: calc(1.05rem - var(--t, 0) * 0.2rem); }
+  .has-photo nav > a, .has-photo .bio summary { padding-top: calc(1.05rem - var(--t, 0) * 0.2rem); padding-bottom: calc(1.05rem - var(--t, 0) * 0.2rem); }
   .has-photo p.contact { margin-top: calc(1.1rem - var(--t, 0) * 0.3rem); }
   .has-photo.clear .trim.flip { margin-bottom: calc(1.125rem - var(--t, 0) * 0.25rem); }
   .has-photo.clear nav { gap: 0.6rem; }
-  .has-photo.clear nav a { height: calc(3.3rem - var(--t, 0) * 0.3rem); padding-top: 0; padding-bottom: 0; }
+  .has-photo.clear nav > a { height: calc(3.3rem - var(--t, 0) * 0.3rem); padding-top: 0; padding-bottom: 0; }
+  .has-photo.clear .bio summary { height: calc(3.3rem - 2px - var(--t, 0) * 0.3rem); line-height: calc(3.3rem - 2px - var(--t, 0) * 0.3rem); padding-top: 0; padding-bottom: 0; }
   .has-photo.clear p.contact { margin-top: calc(0.7rem - var(--t, 0) * 0.1rem); }
-  @media (prefers-reduced-motion: reduce) { .has-photo .photo, .clear nav a + a { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .has-photo .photo, .clear .bio, .bio summary, .bio-text .docs a { transition: none; } }
 </style>
 </head>
 <body>
@@ -195,8 +225,19 @@
   </div>
   <nav aria-label="Documents">
     <a href="recital-program.pdf">AD Recital Program</a>
-    <a href="Dante_Freund_Resume.pdf">Résumé</a>
-    <a href="Dante_Freund_CV.pdf" aria-label="Curriculum vitae" title="Curriculum vitae">CV</a>
+    <div class="bio">
+      <details>
+        <summary>Bio<b aria-hidden="true">·</b>Résumé<b aria-hidden="true">·</b>CV</summary>
+        <div class="bio-body">
+          <div class="bio-text">
+            <p>Dante Freund (any) is a violinist, composer, and teacher from Central Illinois who studies and performs modern violin, baroque violin, and fiddle. Dante earned a bachelor’s in both composition and violin at Baldwin Wallace Conservatory and a master’s in violin performance at the University of Illinois <span class="nw">Urbana-Champaign</span>. There, Dante spent two years as a teaching assistant and is now an Artist Diploma candidate with Meg Freivogel of the Jupiter String Quartet. Dante has also taught violin and viola at the Community Center for the Arts in Urbana. Dante is first violinist of the Kratos Quartet and performs regularly with orchestras across the Midwest, including as acting principal second violin of Sinfonia da Camera.</p>
+<p>Much of Dante’s work is with living composers. Most recently, as a 2026–27 Kate Neal Kinley Memorial Fellow, Dante commissioned five new works for <i>The Crossroads Project</i>, which premieres in spring 2027. Recent premieres include music by Daisy Waters, Ralph Lewis, and Julia Grady. Dante has also served as concertmaster of the Illinois Modern Ensemble. With the ensemble, Dante premiered Xavier Davenport’s <i>Synchrocircle</i> and the 2025 version of Jeremy Gill’s <i>…and everywhere the sea</i>, conducted by Gill.</p>
+<p>Dante’s purpose draws on Ahmet Adnan Saygun’s idea that art should evolve without losing what makes it function. In performance, that aim becomes a dedication to interpretation influenced by thoughtful consideration of how the music was heard when written. In composition, where a modernist culture often asks art to profit through innovation, Dante finds fulfillment in connecting audiences to complex music through the innate musical fundamentals all humans share.</p>
+<p class="docs"><a href="Dante_Freund_Resume.pdf">Résumé</a><i aria-hidden="true"></i><a href="Dante_Freund_CV.pdf" aria-label="Curriculum vitae" title="Curriculum vitae">CV</a></p>
+          </div>
+        </div>
+      </details>
+    </div>
   </nav>
   <p class="contact"><span>Central Illinois</span><i aria-hidden="true"></i><a href="mailto:dante.c.freund@gmail.com">dante.c.freund@gmail.com</a></p>
 </main>
@@ -205,6 +246,13 @@
   var d=document, doc=d.documentElement, body=d.body, main=d.querySelector('main');
   var roles=d.querySelector('p.roles'), mid=d.getElementById('mid'), h1=d.querySelector('h1');
   var contact=d.querySelector('p.contact'), ph=d.querySelector('.photo');
+  var bio=d.querySelector('.bio'), det=bio&&bio.querySelector('details'), sum=det&&det.querySelector('summary'), bb=det&&det.querySelector('.bio-body');
+  var target=0, anim=null, state='closed', closedH=0;
+  /* How tall the opened bio is right now (0 when closed). The photo and the spacing are sized
+     as if it were closed; the page simply grows below to hold it. */
+  function extra(){ return det&&det.open&&bb?bb.getBoundingClientRect().height:0; }
+  /* main's height without the bio, from unrounded heights, so it comes out the same open or closed */
+  function mh(){ return main.getBoundingClientRect().height-extra(); }
 
   /* Below 320px wide the type scale follows the width (see the style sheet). Set here as
      well, because Safari ignores vw in the root font size while its page zoom is on. */
@@ -245,14 +293,14 @@
     /* The whole picture shows at every size: the photo keeps the picture's own shape and only
        ever changes size. Wide window: between MINW and MAX wide. Narrow window: edge to edge.
        Wide: 34px above the photo and 18 under it. Narrow: the name overlaps the faded foot by 28. */
-    var bh=main.offsetHeight, top=clear?2.125*rem:0, gap=clear?1.125*rem:-1.75*rem;
+    var bh=mh(), top=clear?2.125*rem:0, gap=clear?1.125*rem:-1.75*rem;
     var lo=(clear?MINW:w)/A, hi=(clear?wide:w)/A, room=h-top-gap-bh-pad;
     if(room<lo){
       /* not enough height for the smallest photo: let air out of the margins and the spacing, just as far as needed */
       doc.style.setProperty('--t','1');
       var dTop=clear?.375*rem:0, dGap=clear?.25*rem:1.5*rem, dPad=pad-1.875*rem;   /* on a phone the name may also climb 24 further up the faded foot */
-      var save=(bh-main.offsetHeight)+dTop+dGap+dPad, t=save>0?cl((lo-room+1)/save,0,1):1;
-      doc.style.setProperty('--t',t.toFixed(3)); top-=t*dTop; gap-=t*dGap; pad-=t*dPad; bh=main.offsetHeight; room=h-top-gap-bh-pad;
+      var save=(bh-mh())+dTop+dGap+dPad, t=save>0?cl((lo-room+1)/save,0,1):1;
+      doc.style.setProperty('--t',t.toFixed(3)); top-=t*dTop; gap-=t*dGap; pad-=t*dPad; bh=mh(); room=h-top-gap-bh-pad;
     }
     var H=Math.floor(cl(room,lo,hi)+.01), W=clear?Math.round(H*A):w;
     var total=top+H+gap+bh+pad, oy=clear?Math.max(0,Math.round((h-total)/2)):0, y=Math.round(oy+top);
@@ -262,7 +310,11 @@
     if(clear){ main.style.width=(W+12)+'px'; main.style.left=(x-6)+'px'; fit(); }
     ph.style.left=x+'px'; ph.style.top=y+'px'; ph.style.width=W+'px'; ph.style.height=H+'px';
     main.style.top=Math.round(y+H+gap)+'px';
-    body.style.minHeight=(oy+total>h+1?Math.ceil(oy+total):h)+'px';
+    /* the page as tall as its content: closed, or with the bio as tall as it is (or is about to be) */
+    var need=oy+total, open=Math.max(extra(),target);
+    closedH=need>h+1?Math.ceil(need):h;
+    if(open>0) need=Math.max(need,Math.round(y+H+gap)+mh()+open+pad);
+    body.style.minHeight=(need>h+1?Math.ceil(need):h)+'px';
     if(!clear){
       /* the last 100px fade into the page colour, never starting higher than just under the beard */
       var f=cl(Math.max(FACE+.03,1-6.25*rem/H),.6,.86), k=1-f;
@@ -297,6 +349,44 @@
     ro.observe(doc); if(probe.parentNode) ro.observe(probe);
   }
   if(d.fonts){ if(d.fonts.ready) d.fonts.ready.then(go); if(d.fonts.addEventListener) d.fonts.addEventListener('loadingdone',go); }
+
+  /* The Bio box opens downward. The page grows first, then the box unfolds and the window
+     scrolls just enough to show it: all of it if it fits, otherwise from its top. Closing
+     reverses it. A second tap while it moves turns it around from where it is. */
+  function still(){ return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function dur(px){ return Math.round(cl(240+Math.abs(px)*0.35,260,560)); }
+  var EASE='cubic-bezier(.22,.61,.36,1)';
+  if(sum&&bb){
+    sum.addEventListener('click',function(e){
+      e.preventDefault();
+      var cur=extra();
+      if(anim){ anim.cancel(); anim=null; }
+      if(state==='closed'||state==='closing'){
+        state='opening'; det.open=true; bb.style.height=''; bb.style.overflow='';
+        target=extra(); go(); target=extra();                      /* again: the page may have gained a scrollbar */
+        /* If the opened box already shows in full, stay put. Otherwise bring both boxes to the
+           top of the window: the recital box stays as context, and nothing above it is left
+           half cut off at the window's edge. */
+        var full=target, r=bio.getBoundingClientRect(), n=bio.parentNode.getBoundingClientRect(), vh=window.innerHeight, m=16;
+        var dy=r.bottom+m<=vh?0:n.top-m;
+        if(!bb.animate||still()){ state='open'; target=0; go(); if(dy>0) window.scrollBy(0,dy); return; }
+        if(dy>0) window.scrollBy({top:dy,behavior:'smooth'});
+        bb.style.overflow='hidden'; bb.style.height=full+'px';
+        anim=bb.animate([{height:cur+'px'},{height:full+'px'}],{duration:dur(full-cur),easing:EASE});
+        anim.onfinish=function(){ anim=null; state='open'; bb.style.height=''; bb.style.overflow=''; target=0; go(); };
+      } else {
+        state='closing'; target=0;
+        var to=Math.max(0,closedH-window.innerHeight);
+        if(!bb.animate||still()){ state='closed'; det.open=false; go(); return; }
+        if(window.scrollY>to) window.scrollTo({top:to,behavior:'smooth'});
+        bb.style.overflow='hidden'; bb.style.height='0px';
+        anim=bb.animate([{height:cur+'px'},{height:'0px'}],{duration:dur(cur),easing:EASE});
+        anim.onfinish=function(){ anim=null; state='closed'; det.open=false; bb.style.height=''; bb.style.overflow=''; go(); };
+      }
+    });
+    /* opened some other way (find in page, for one): take its state as it is */
+    det.addEventListener('toggle',function(){ if(!anim){ state=det.open?'open':'closed'; target=0; go(); } });
+  }
 })();
 </script>
 </body>
