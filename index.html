@@ -96,7 +96,6 @@
     -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; transition: color 0.2s ease; }
   .bio summary::-webkit-details-marker { display: none; }
   .bio summary::marker { content: ""; }
-  .bio summary b { font-weight: 400; color: var(--accent); padding: 0 0.12em; }
   .bio:has(> details:not([open]) > summary:hover), .bio:has(summary:focus-visible) {
     background: rgba(196, 154, 104, 0.165); outline-color: var(--accent); }
   .bio details[open] > summary:hover { color: var(--accent); }
@@ -105,13 +104,8 @@
   .bio-text { padding: 0.15rem 1.35rem 1.5rem; text-align: left; }
   .bio-text::before { content: ""; display: block; width: 2.5rem; height: 0.0625rem; margin: 0 auto 1.2rem; background: var(--rule); }
   .bio-text p { margin: 0 0 0.8em; font-size: 1rem; line-height: 1.55; color: #e4d7c4; }
+  .bio-text p:last-child { margin-bottom: 0; }
   .bio-text .nw { white-space: nowrap; }
-  .bio-text .docs { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin: 1.3rem 0 0;
-    font-size: 0.82rem; line-height: 1.4; letter-spacing: 0.22em; text-indent: 0.22em; text-transform: uppercase; }
-  .bio-text .docs a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--rule);
-    text-decoration-thickness: 0.0625rem; text-underline-offset: 0.4em; transition: color 0.2s ease, text-decoration-color 0.2s ease; }
-  .bio-text .docs a:hover, .bio-text .docs a:focus-visible { color: var(--ink); text-decoration-color: var(--accent); }
-  .bio-text .docs i { width: 2.5rem; height: 0.0625rem; background: var(--rule); }
   /* Place and address share one line the width of the boxes, joined by a rule. */
   p.contact { display: flex; align-items: center; gap: 0.7rem; margin: 1.1rem 0 0;
     font-size: 0.95rem; color: var(--soft); white-space: nowrap; }
@@ -196,7 +190,7 @@
   .has-photo.clear nav > a { height: calc(3.3rem - var(--t, 0) * 0.3rem); padding-top: 0; padding-bottom: 0; }
   .has-photo.clear .bio summary { height: calc(3.3rem - 2px - var(--t, 0) * 0.3rem); line-height: calc(3.3rem - 2px - var(--t, 0) * 0.3rem); padding-top: 0; padding-bottom: 0; }
   .has-photo.clear p.contact { margin-top: calc(0.7rem - var(--t, 0) * 0.1rem); }
-  @media (prefers-reduced-motion: reduce) { .has-photo .photo, .clear .bio, .bio summary, .bio-text .docs a { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .has-photo .photo, .clear .bio, .bio summary { transition: none; } }
 </style>
 </head>
 <body>
@@ -227,13 +221,12 @@
     <a href="recital-program.pdf">AD Recital Program</a>
     <div class="bio">
       <details>
-        <summary>Bio<b aria-hidden="true">·</b>Résumé<b aria-hidden="true">·</b>CV</summary>
+        <summary>Bio</summary>
         <div class="bio-body">
           <div class="bio-text">
             <p>Dante Freund (any) is a violinist, composer, and teacher from Central Illinois who studies and performs modern violin, baroque violin, and fiddle. Dante earned a bachelor’s in both composition and violin at Baldwin Wallace Conservatory and a master’s in violin performance at the University of Illinois <span class="nw">Urbana-Champaign</span>. There, Dante spent two years as a teaching assistant and is now an Artist Diploma candidate with Meg Freivogel of the Jupiter String Quartet. Dante has also taught violin and viola at the Community Center for the Arts in Urbana. Dante is first violinist of the Kratos Quartet and performs regularly with orchestras across the Midwest, including as acting principal second violin of Sinfonia da Camera.</p>
 <p>Much of Dante’s work is with living composers. Most recently, as a 2026–27 Kate Neal Kinley Memorial Fellow, Dante commissioned five new works for <i>The Crossroads Project</i>, which premieres in spring 2027. Recent premieres include music by Daisy Waters, Ralph Lewis, and Julia Grady. Dante has also served as concertmaster of the Illinois Modern Ensemble. With the ensemble, Dante premiered Xavier Davenport’s <i>Synchrocircle</i> and the 2025 version of Jeremy Gill’s <i>…and everywhere the sea</i>, conducted by Gill.</p>
 <p>Dante’s purpose draws on Ahmet Adnan Saygun’s idea that art should evolve without losing what makes it function. In performance, that aim becomes a dedication to interpretation influenced by thoughtful consideration of how the music was heard when written. In composition, where a modernist culture often asks art to profit through innovation, Dante finds fulfillment in connecting audiences to complex music through the innate musical fundamentals all humans share.</p>
-<p class="docs"><a href="Dante_Freund_Resume.pdf">Résumé</a><i aria-hidden="true"></i><a href="Dante_Freund_CV.pdf" aria-label="Curriculum vitae" title="Curriculum vitae">CV</a></p>
           </div>
         </div>
       </details>
